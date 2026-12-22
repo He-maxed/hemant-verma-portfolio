@@ -201,7 +201,7 @@ export default async function ProjectDetailPage({
                   src={visual.src}
                   alt={visual.alt}
                   loading="lazy"
-                  className="mx-auto max-h-[420px] w-auto object-contain"
+                  className="mx-auto max-h-[420px] w-auto max-w-full object-contain"
                 />
                 <figcaption className="border-t border-border px-4 py-3 text-xs text-ink-subtle">
                   {visual.caption}

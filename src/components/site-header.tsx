@@ -27,7 +27,6 @@ export function SiteHeader() {
         <Link
           href="/"
           className="group flex items-center gap-3 rounded-sm"
-          aria-label="Hemant Verma — home"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-md border border-border-strong bg-surface-raised font-mono text-xs font-semibold tracking-tight text-ink transition-colors group-hover:border-accent/60">
             {profile.initials}
