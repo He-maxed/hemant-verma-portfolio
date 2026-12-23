@@ -7,10 +7,19 @@ export function MetricCounter({ value, suffix = "", duration = 1.4 }: { value: n
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-20px" });
   const reduce = useReducedMotion();
-  const [n, setN] = useState(0);
+  // Render the real value by default so SSR / no-JS / hydration never shows a misleading 0.
+  const [n, setN] = useState(value);
+  const [started, setStarted] = useState(false);
+
   useEffect(() => {
-    if (!inView) return;
-    if (reduce) { setN(value); return; }
+    if (!inView || started) return;
+    if (reduce) {
+      setN(value);
+      setStarted(true);
+      return;
+    }
+    setStarted(true);
+    setN(0);
     let start: number | null = null;
     let raf = 0;
     const step = (t: number) => {
@@ -19,9 +28,11 @@ export function MetricCounter({ value, suffix = "", duration = 1.4 }: { value: n
       const ease = 1 - Math.pow(1 - p, 3);
       setN(Math.round(ease * value));
       if (p < 1) raf = requestAnimationFrame(step);
+      else setN(value);
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [inView, value, duration, reduce]);
+  }, [inView, value, duration, reduce, started]);
+
   return <span ref={ref}>{n.toLocaleString()}{suffix}</span>;
 }

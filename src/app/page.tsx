@@ -43,8 +43,9 @@ export default function HomePage() {
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-border">
         <div className="absolute inset-0 bg-grid bg-grid-mask opacity-70" aria-hidden="true" />
-        <div className="absolute left-1/2 top-[-120px] h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-accent/10 blur-[120px]" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-5 pb-16 pt-16 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:pb-24 lg:pt-24">
+        <div className="absolute left-1/2 top-[-120px] h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-accent/12 blur-[140px]" aria-hidden="true" />
+        <div className="absolute bottom-0 right-[-10%] h-[360px] w-[360px] rounded-full bg-[#7dd3c7]/8 blur-[120px]" aria-hidden="true" />
+        <div className="relative mx-auto grid min-h-[78svh] max-w-7xl items-end gap-10 px-5 pb-14 pt-20 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:pb-20 lg:pt-28">
           <div>
             <Reveal><p className="eyebrow">Engineering portfolio / 2026</p></Reveal>
             <Reveal delay={0.05}>
@@ -170,8 +171,11 @@ export default function HomePage() {
                   )}
                 </div>
 
-                <div className="min-w-0 space-y-5">
-                  <InteractiveArchitecture project={project} />
+                <div className="min-w-0 space-y-5 lg:sticky lg:top-24 lg:self-start">
+                  <div className="relative">
+                    <div className="absolute -inset-3 -z-10 rounded-[28px] bg-gradient-to-b from-accent/10 via-transparent to-transparent blur-2xl" aria-hidden="true" />
+                    <InteractiveArchitecture project={project} />
+                  </div>
                   {project.slug === "job-agent" && (
                     <div className="rounded-2xl border border-border bg-surface p-5">
                       <div className="mb-4 flex items-end justify-between gap-4">
@@ -187,18 +191,19 @@ export default function HomePage() {
                   {project.slug === "taskflow-ai" && project.visuals && (
                     <div className="overflow-hidden rounded-2xl border border-border bg-surface">
                       <div className="flex items-center justify-between border-b border-border px-5 py-3">
-                        <span className="eyebrow">Product surface</span>
-                        <span className="mono-label">repo screenshots</span>
+                        <span className="eyebrow">Product surface / real repo assets</span>
+                        <span className="mono-label">not a mockup</span>
                       </div>
                       <div className="grid gap-px bg-border sm:grid-cols-2">
                         {project.visuals.map((v) => (
-                          <figure key={v.src} className="bg-canvas-soft">
+                          <figure key={v.src} className="group relative bg-canvas-soft">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={v.src} alt={v.alt} className="h-full w-full object-cover" loading="lazy" />
+                            <img src={v.src} alt={v.alt} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]" loading="lazy" />
+                            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 text-[10px] text-white/80 opacity-0 transition group-hover:opacity-100">Repository asset</figcaption>
                           </figure>
                         ))}
                       </div>
-                      <p className="px-5 py-3 text-[11px] text-ink-subtle">Actual repository assets from TaskFlow-AI (not mockups).</p>
+                      <p className="px-5 py-3 text-[11px] text-ink-subtle">Actual repository assets from TaskFlow-AI (public/assets). The ML accuracy number in README is from a synthetic demo dataset and is intentionally not presented as a benchmark.</p>
                     </div>
                   )}
                   {project.slug === "polar-app" && <EcgLab />}

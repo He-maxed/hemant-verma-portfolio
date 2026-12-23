@@ -18,7 +18,7 @@ function layout(project: Project): { nodes: Node[]; edges: Edge[]; note: string 
         { id:"normalize", title:"Normalize/Dedupe", detail:"Source-namespaced stable IDs; merge only identical IDs/canonical URLs; SQLite memory.", x:230,y:140,w:170 },
         { id:"gate", title:"Gate & classify", detail:"Work mode, geography, relevance, hard blockers (clearance/citizenship etc.).", x:450,y:90,w:160 },
         { id:"llm", title:"Optional LLM", detail:"Local Ollama structured extraction only. Failure never aborts pipeline.", x:650,y:40,w:150 },
-        { id:"score", title:"Deterministic score", detail:"0-100 weighted fit (role/skill/domain/req/location) + A-D tiers. Explainable.", x:650,y:150,w:170 },
+        { id:"score", title:"Deterministic score", detail:"0–100 weighted fit (role/skill/domain/req/location) + A–D tiers. Explainable.", x:650,y:150,w:170 },
         { id:"human", title:"Human review", detail:"Tailor packet + browser assist fills provenance-backed fields only. NO submit action.", x:860,y:90,w:170 },
       ],
       edges: [["sources","discover"],["sources","normalize"],["discover","normalize"],["normalize","gate"],["gate","llm"],["gate","score"],["llm","score"],["score","human"]],
@@ -118,17 +118,24 @@ export function InteractiveArchitecture({ project, accent = "#8aa4ff" }: { proje
               <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
             </filter>
           </defs>
-          {edges.map(([a,b]) => {
+          {edges.map(([a,b], i) => {
             const A = byId[a]; const B = byId[b];
             if (!A || !B) return null;
             const ax = A.x + (A.w||150); const ay = A.y + 28;
             const bx = B.x; const by = B.y + 28;
             const mx = (ax + bx) / 2;
+            const d = `M ${ax} ${ay} C ${mx} ${ay}, ${mx} ${by}, ${bx} ${by}`;
             const hot = active === a || active === b;
             return (
-              <path key={`${a}-${b}`} d={`M ${ax} ${ay} C ${mx} ${ay}, ${mx} ${by}, ${bx} ${by}`}
-                fill="none" stroke={hot ? accent : "#3a4150"} strokeWidth={hot ? 1.8 : 1}
-                markerEnd={`url(#arrow-${project.slug})`} className={reduce ? "" : "flow-dash"} opacity={hot ? 1 : 0.7} />
+              <g key={`${a}-${b}`}>
+                <path d={d} fill="none" stroke={hot ? accent : "#3a4150"} strokeWidth={hot ? 1.8 : 1}
+                  markerEnd={`url(#arrow-${project.slug})`} className={reduce ? "" : "flow-dash"} opacity={hot ? 1 : 0.65} />
+                {!reduce && (
+                  <circle r={hot ? 2.8 : 2} fill={hot ? accent : "#8aa4ff"} opacity={hot ? 0.95 : 0.45}>
+                    <animateMotion dur={`${2.4 + (i % 3) * 0.5}s`} repeatCount="indefinite" path={d} />
+                  </circle>
+                )}
+              </g>
             );
           })}
           {nodes.map((n) => {

@@ -8,7 +8,7 @@ const nodes = [
   { id:"normalize", label:"Normalize + dedupe", x:220,y:200,w:160, d:"Stable source-namespaced IDs + canonical URL merge into SQLite memory." },
   { id:"gate", label:"Gate / classify", x:430,y:120,w:140, d:"Work mode + geography + relevance + hard blockers (deterministic)." },
   { id:"llm", label:"Optional local LLM", x:620,y:40,w:150, d:"Ollama structured extraction only. Bounded use, never overrides hard rules." },
-  { id:"score", label:"Deterministic score", x:620,y:200,w:160, d:"0?100 weighted fit, A?D tiers. Explainable components." },
+  { id:"score", label:"Deterministic score", x:620,y:200,w:160, d:"0–100 weighted fit, A–D tiers. Explainable components." },
   { id:"packet", label:"Packet + review", x:830,y:120,w:150, d:"Provenance-validated resume/answers. Human-in-loop assist. No submit." },
 ];
 const edges = [["profile","gate"],["sources","normalize"],["normalize","gate"],["gate","llm"],["gate","score"],["llm","score"],["score","packet"]];
