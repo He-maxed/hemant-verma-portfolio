@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Hemant Verma",
-  title: "Hemant Verma — AI / ML Engineer",
+  title: "Hemant Verma ? AI / ML Engineer",
   description:
     "Portfolio of Hemant Verma, an AI / ML Engineer working on applied NLP, Python backend systems, local-LLM tooling, and Android ECG signal processing.",
   url:
