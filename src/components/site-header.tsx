@@ -9,6 +9,8 @@ import { profile } from "@/data/profile";
 const navItems = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
+  { href: "/observatory", label: "Observatory" },
+  { href: "/lab", label: "Lab" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -36,7 +38,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => {
             const active =
               item.href === "/"
@@ -73,8 +75,7 @@ export function SiteHeader() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-surface-raised px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:border-accent/60"
           >
-            GitHub
-            <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
+            GitHub <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
           </a>
         </div>
 
